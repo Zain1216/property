@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTATE NOIR | Architectural Excellence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Verification -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-fixed": "#1b1b1d",
+                "surface-tint": "#e9c176",
+                "surface-container-lowest": "#0d0f0d",
+                "error": "#ffb4ab",
+                "on-primary-fixed": "#261900",
+                "on-surface": "#e3e3df",
+                "on-tertiary-container": "#3b3b3b",
+                "surface-container-highest": "#333533",
+                "tertiary-container": "#a7a5a5",
+                "surface": "#121412",
+                "inverse-surface": "#e3e3df",
+                "error-container": "#93000a",
+                "inverse-primary": "#775a19",
+                "on-secondary": "#303032",
+                "on-tertiary-fixed-variant": "#474746",
+                "secondary": "#c8c6c8",
+                "on-primary-fixed-variant": "#5d4201",
+                "surface-dim": "#121412",
+                "surface-container-low": "#1a1c1a",
+                "inverse-on-surface": "#2f312e",
+                "secondary-fixed": "#e4e2e4",
+                "background": "#121412",
+                "primary-container": "#c5a059",
+                "surface-bright": "#383a37",
+                "primary-fixed": "#ffdea5",
+                "on-secondary-fixed-variant": "#474649",
+                "surface-variant": "#333533",
+                "on-primary": "#412d00",
+                "secondary-container": "#474649",
+                "surface-container-high": "#292a28",
+                "on-surface-variant": "#d1c5b4",
+                "tertiary": "#c8c6c5",
+                "on-primary-container": "#4e3700",
+                "on-secondary-container": "#b6b4b7",
+                "on-tertiary-fixed": "#1c1b1b",
+                "primary": "#e9c176",
+                "surface-container": "#1e201e",
+                "on-error": "#690005",
+                "on-tertiary": "#313030",
+                "outline-variant": "#4e4639",
+                "outline": "#9a8f80",
+                "primary-fixed-dim": "#e9c176",
+                "secondary-fixed-dim": "#c8c6c8",
+                "on-background": "#e3e3df",
+                "on-error-container": "#ffdad6",
+                "tertiary-fixed": "#e5e2e1",
+                "tertiary-fixed-dim": "#c8c6c5"
+            },
+            "spacing": {
+                "margin-mobile": "24px",
+                "gutter": "32px",
+                "container-max": "1440px",
+                "section-gap": "160px",
+                "margin-desktop": "80px"
+            },
+            "fontFamily": {
+                "display-lg": ["Bodoni Moda"],
+                "body-lg": ["Manrope"],
+                "headline-md": ["Bodoni Moda"],
+                "headline-sm": ["Bodoni Moda"],
+                "body-md": ["Manrope"],
+                "label-caps": ["Manrope"]
+            },
+            "fontSize": {
+                "display-lg-mobile": ["48px", {"lineHeight": "54px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "300"}],
+                "headline-md": ["40px", {"lineHeight": "48px", "fontWeight": "400"}],
+                "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                "display-lg": ["80px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.2em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #121412;
+            color: #e3e3df;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #121412; }
+        ::-webkit-scrollbar-thumb { background: #c5a05933; }
+        ::-webkit-scrollbar-thumb:hover { background: #c5a059; }
+
+        .property-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Nav Link Underline Effect */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: currentColor;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.21, 0.45, 0.32, 0.9), transform 1.2s cubic-bezier(0.21, 0.45, 0.32, 0.9);
+            will-change: transform, opacity;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Vertical Text Class */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-primary/20 bg-surface/80 backdrop-blur-xl transition-all duration-500">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto transition-all duration-500" id="nav-container">
+<div class="font-headline-sm text-headline-sm tracking-tighter text-on-surface uppercase cursor-default">
+            ESTATE NOIR
+        </div>
+<div class="hidden md:flex items-center gap-10">
+<a class="nav-link font-label-caps text-label-caps text-primary transition-colors duration-300" href="#">Properties</a>
+<a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Architecture</a>
+<a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Concierge</a>
+</div>
+<button class="font-label-caps text-label-caps border border-primary/40 px-8 py-3 text-primary hover:bg-primary hover:text-on-primary hover:scale-105 hover:shadow-[0_0_20px_rgba(233,193,118,0.2)] transition-all duration-500 active:opacity-80">
+            Inquire
+        </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<!-- Shader Background -->
+
+<div class="relative z-10 w-full max-w-container-max px-margin-desktop grid grid-cols-12 gap-gutter items-center" id="hero-content">
+<div class="col-span-12 lg:col-span-6 space-y-8">
+<div class="reveal reveal-delay-1 inline-block px-4 py-1 border border-primary/20 bg-surface/40 backdrop-blur-md">
+<span class="font-label-caps text-label-caps text-primary">Global Portfolio MMXXIV</span>
+</div>
+<h1 class="reveal reveal-delay-2 font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
+                Architectural Noir: <br/>
+<span class="italic text-primary">Defining Modern Luxury.</span>
+</h1>
+<p class="reveal reveal-delay-3 font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                A curated collection of the world's most exclusive residences, where structural integrity meets cinematic aesthetic.
+            </p>
+<div class="reveal reveal-delay-3 pt-4">
+<button class="bg-surface border border-primary text-primary px-10 py-5 font-label-caps text-label-caps hover:bg-primary hover:text-on-primary hover:scale-[1.02] hover:shadow-[0_10px_40px_rgba(233,193,118,0.15)] transition-all duration-500 flex items-center gap-4 group">
+                    Explore Collection
+                    <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Interactive 3D Focal Point -->
+<div class="hidden lg:block lg:col-span-6 relative h-[600px] reveal reveal-delay-2">
+
+<div class="absolute bottom-0 right-0 p-6 bg-surface/60 backdrop-blur-xl border-l border-t border-primary/20 max-w-xs transition-transform duration-700 hover:-translate-y-2">
+<p class="font-label-caps text-label-caps text-primary mb-2">Structure Alpha-01</p>
+<p class="text-xs text-on-surface-variant font-body-md opacity-70">Interactive geometric visualization of the Estate Noir structural philosophy.</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 animate-bounce duration-[2000ms]">
+<span class="font-label-caps text-label-caps text-on-surface-variant/40 vertical-text">Scroll</span>
+<div class="w-[1px] h-12 bg-gradient-to-b from-primary/60 to-transparent"></div>
+</div>
+</section>
+<!-- Property Gallery Section -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto overflow-hidden reveal">
+<div class="grid grid-cols-12 gap-gutter mb-20 items-end">
+<div class="col-span-12 md:col-span-8">
+<span class="font-label-caps text-label-caps text-primary mb-4 block">Featured Listing</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">The Obsidian Horizon</h2>
+</div>
+<div class="col-span-12 md:col-span-4 md:text-right">
+<p class="font-label-caps text-label-caps text-on-surface-variant">01 / 12 Listings</p>
+</div>
+</div>
+<!-- Featured Property Card -->
+<div class="grid grid-cols-12 gap-gutter group/card reveal">
+<div class="col-span-12 lg:col-span-8 property-zoom relative overflow-hidden">
+<img alt="Featured Villa" class="w-full aspect-[16/9] object-cover grayscale group-hover/card:grayscale-0 transition-all duration-1000 ease-in-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyV0yU9CR2eHrbBGRzxQ4jfmP9lQSXxPChqauzP7czyg6bD4DY-lNG66fsn1F79Zjdq68EyXENCjukAZAt8P8mtK8ud5hqsiofKoPuIAEPkoIXun1TEkTfYQHynGA-wCEV5HAYQ7JDIgvivquNCtvqr1CTA_vSfMNpGwrwxs2oB5Az8UU8_kJYKxcTVW2dfBvhw3CXXcabknMWZUCMy4gmUpoFCsl576l-KEZbsNC8yJ6T-553gwg-Eg"/>
+<div class="absolute top-6 left-6 flex gap-2">
+<span class="bg-primary/90 text-on-primary px-3 py-1 font-label-caps text-[10px]">New Listing</span>
+<span class="bg-surface/80 backdrop-blur-md text-on-surface border border-primary/20 px-3 py-1 font-label-caps text-[10px]">Private View</span>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 flex flex-col justify-between py-4 lg:py-0 border-b lg:border-b-0 border-primary/10">
+<div class="space-y-12">
+<div class="space-y-6">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Positioned at the cliffside edge of the Amalfi Coast, The Obsidian Horizon merges raw volcanic textures with sleek minimalist glass framing.
+                    </p>
+<div class="grid grid-cols-2 gap-y-8 pt-6 border-t border-primary/10">
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant opacity-50 mb-1">Architecture</p>
+<p class="font-body-md text-on-surface">Noir Studio Paris</p>
+</div>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant opacity-50 mb-1">Total Area</p>
+<p class="font-body-md text-on-surface">1,240 m²</p>
+</div>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant opacity-50 mb-1">Bedrooms</p>
+<p class="font-body-md text-on-surface">06 Suites</p>
+</div>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant opacity-50 mb-1">Location</p>
+<p class="font-body-md text-on-surface">Positano, IT</p>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end pb-4 border-b border-primary/20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Price</span>
+<span class="font-headline-sm text-headline-sm text-primary">Price on Request</span>
+</div>
+<button class="w-full py-5 border border-primary/40 font-label-caps text-label-caps text-primary hover:bg-primary hover:text-on-primary transition-all duration-500">
+                        View Full Dossier
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Grid Layout -->
+<div class="mt-32 grid grid-cols-12 gap-gutter reveal">
+<div class="col-span-12 md:col-span-4 space-y-8 group/secondary">
+<div class="aspect-[4/5] bg-surface-container overflow-hidden">
+<div class="w-full h-full bg-cover bg-center grayscale group-hover/secondary:grayscale-0 group-hover/secondary:scale-105 transition-all duration-1000 ease-in-out" data-alt="A macro architectural shot of a brutalist concrete staircase with sharp shadows and a single beam of light, minimalist luxury real estate aesthetic, dark mode styling with gold accents in the lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGjxAAtxwSDViMKHKU0q9mO5wdVOHpfxvjDPGRgjxlJ55XI8vIcYJ_4JVGVVOYk7fRzMUvKWGu_Y5oyelxjY-FD-C80tthZrVFU5WNbUNeI7PjlT1BXAgaLrtftlDqfNiARk6LW0KUHG4zP5-6Sc7HeVqY8s3LpNlyQnmby6b-qhxcUXGZrKt5iyX6uIFQIIT_hgzC1g4kjI2eDWIrhDVMg-MeOfN4DEip7-zZjCJRz4Yl22_2WpPMmw')"></div>
+</div>
+<div class="space-y-2">
+<p class="font-label-caps text-label-caps text-primary">Concierge</p>
+<h3 class="font-headline-sm text-headline-sm">Acquisition Strategy</h3>
+<p class="text-on-surface-variant font-body-md opacity-70">Bespoke financial structures for high-value architectural investments.</p>
+</div>
+</div>
+<div class="col-span-12 md:col-span-8 flex flex-col justify-center px-0 md:px-20 py-20 bg-surface-container-low border border-primary/5 reveal">
+<div class="max-w-xl space-y-10">
+<span class="material-symbols-outlined text-primary text-5xl transition-transform duration-700 hover:rotate-12">architecture</span>
+<h3 class="font-display-lg text-headline-md text-on-surface">The philosophy of the void.</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    We believe that true luxury is found in what is absent. Space, silence, and the deliberate omission of the unnecessary. Each property in our collection is vetted for its architectural soul.
+                </p>
+<a class="inline-flex items-center gap-4 font-label-caps text-label-caps text-primary group" href="#">
+                    Our Manifesto 
+                    <span class="w-12 h-[1px] bg-primary group-hover:w-20 transition-all duration-500"></span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface border-t border-primary/20 reveal">
+<div class="grid grid-cols-12 gap-gutter px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<div class="font-headline-md text-headline-md text-on-surface uppercase tracking-tighter">
+                ESTATE NOIR
+            </div>
+<p class="text-on-surface-variant max-w-xs font-body-md opacity-60">
+                The global authority in premium architectural real estate. Offices in Paris, New York, and Tokyo.
+            </p>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-50 transition-opacity">public</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-50 transition-opacity">mail</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-50 transition-opacity">call</span>
+</div>
+</div>
+<div class="col-span-6 lg:col-span-2 space-y-6">
+<p class="font-label-caps text-label-caps text-primary">Discover</p>
+<ul class="space-y-4 font-body-md text-on-surface-variant">
+<li><a class="nav-link inline-block hover:text-primary transition-colors" href="#">Portfolios</a></li>
+<li><a class="nav-link inline-block hover:text-primary transition-colors" href="#">Architects</a></li>
+<li><a class="nav-link inline-block hover:text-primary transition-colors" href="#">Private Listings</a></li>
+<li><a class="nav-link inline-block hover:text-primary transition-colors" href="#">Press</a></li>
+</ul>
+</div>
+<div class="col-span-6 lg:col-span-2 space-y-6">
+<p class="font-label-caps text-label-caps text-primary">Legacy</p>
+<ul class="space-y-4 font-body-md text-on-surface-variant">
+<li><a class="nav-link inline-block hover:text-primary transition-colors" href="#">Our History</a></li>
+<li><a class="nav-link inline-block hover:text-primary transition-colors" href="#">Ethics</a></li>
+<li><a class="nav-link inline-block hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="nav-link inline-block hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<p class="font-label-caps text-label-caps text-primary">Join the Circle</p>
+<p class="text-on-surface-variant font-body-md">Subscribe to receive private dossier updates.</p>
+<div class="flex items-end border-b border-primary/40 pb-2 group focus-within:border-primary transition-colors">
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md placeholder:text-on-surface-variant/40" placeholder="Email Address" type="email"/>
+<button class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">chevron_right</button>
+</div>
+</div>
+<div class="col-span-12 pt-20 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-primary/5">
+<p class="font-body-md text-body-md text-on-surface-variant/40">
+                © 2024 ESTATE NOIR. ARCHITECTURAL EXCELLENCE.
+            </p>
+<div class="flex gap-10">
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors" href="#">LinkedIn</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Robust Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Smooth Section & Major Content Transitions
+    document.querySelectorAll('section').forEach(section => {
+        if (!section.classList.contains('reveal')) {
+            section.classList.add('reveal');
+            revealObserver.observe(section);
+        }
+    });
+
+    // Parallax Effect for Hero
+    const heroContent = document.getElementById('hero-content');
+    window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        if (heroContent) {
+            heroContent.style.transform = `translateY(${scrolled * 0.15}px)`;
+            heroContent.style.opacity = 1 - (scrolled / 800);
+        }
+    });
+
+    // Header Scroll State
+    const nav = document.querySelector('nav');
+    const navContainer = document.getElementById('nav-container');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+            nav.classList.add('py-2', 'bg-surface/95');
+            navContainer.classList.remove('h-20');
+            navContainer.classList.add('h-16');
+        } else {
+            nav.classList.remove('py-2', 'bg-surface/95');
+            navContainer.classList.remove('h-16');
+            navContainer.classList.add('h-20');
+        }
+    });
+
+    // Cursor interaction (Optional enhancement but kept light)
+    document.querySelectorAll('button, a').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            // Can add custom cursor logic here if needed
+        });
+    });
+</script>
+</body></html>
